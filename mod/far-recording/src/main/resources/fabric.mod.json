@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "farrecording",
+  "version": "${version}",
+  "name": "Far Recording",
+  "description": "Record your world with up to 32 chunks of distant terrain while playing at low render distance — engineered for PojavLauncher and low-end Android devices.",
+  "authors": [
+    "Far Recording Team"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/farrecording/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.farrecording.FarRecordingMod"
+    ]
+  },
+  "mixins": [
+    "farrecording.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "iris": ">=1.11.2",
+    "sodium": ">=0.9.1"
+  }
+}

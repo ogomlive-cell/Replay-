@@ -1,0 +1,6 @@
+{
+  "name": "Far Recording — Fabric 26.2 Mod",
+  "description": "Complete Minecraft Java 26.2 Fabric mod source, exact interactive GUI replica, and PojavLauncher guide for low-end 32-chunk distant recording.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
