@@ -3,7 +3,6 @@ package dev.farrecording.mixin;
 import dev.farrecording.FarRecordingMod;
 import dev.farrecording.engine.FarRecordingManager;
 import dev.farrecording.engine.RecordingFormat;
-import io.netty.buffer.Unpooled;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
@@ -39,17 +38,21 @@ public abstract class ClientPacketListenerMixin {
         if (mgr == null || !mgr.isRecording()) return;
 
         // Serialize packet coordinates + chunk payload into compact buffer off-heap then hand to background queue
-        FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer(2048));
-        try {
-            buf.writeInt(packet.getX());
-            buf.writeInt(packet.getZ());
-            packet.getChunkData().write(buf);
-            byte[] bytes = new byte[buf.readableBytes()];
-            buf.readBytes(bytes);
-            mgr.onChunkPacketReceived(packet.getX(), packet.getZ(), bytes);
-        } finally {
-            buf.release();
-        }
+        FriendlyByteBuf readBuf = packet.getChunkData().getReadBuffer();
+        int payloadLen = readBuf.readableBytes();
+        byte[] bytes = new byte[8 + payloadLen];
+        int cx = packet.getX();
+        int cz = packet.getZ();
+        bytes[0] = (byte) (cx >>> 24);
+        bytes[1] = (byte) (cx >>> 16);
+        bytes[2] = (byte) (cx >>> 8);
+        bytes[3] = (byte) cx;
+        bytes[4] = (byte) (cz >>> 24);
+        bytes[5] = (byte) (cz >>> 16);
+        bytes[6] = (byte) (cz >>> 8);
+        bytes[7] = (byte) cz;
+        readBuf.getBytes(readBuf.readerIndex(), bytes, 8, payloadLen);
+        mgr.onChunkPacketReceived(cx, cz, bytes);
     }
 
     @Inject(method = "handleBlockUpdate", at = @At("HEAD"))
@@ -78,6 +81,6 @@ public abstract class ClientPacketListenerMixin {
     private void farrecording$onSetTime(ClientboundSetTimePacket packet, CallbackInfo ci) {
         FarRecordingManager mgr = FarRecordingMod.getRecordingManager();
         if (mgr == null || !mgr.isRecording()) return;
-        mgr.onTimeSyncReceived(packet.gameTime(), packet.dayTime());
+        mgr.onTimeSyncReceived(packet.gameTime(), packet.clockUpdates().size());
     }
 }

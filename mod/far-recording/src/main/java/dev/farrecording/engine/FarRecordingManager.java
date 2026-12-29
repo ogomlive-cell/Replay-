@@ -186,8 +186,8 @@ public final class FarRecordingManager {
 
             LocalPlayer player = client.player;
             ChunkPos cp = player.chunkPosition();
-            this.activeCenterChunkX = cp.x;
-            this.activeCenterChunkZ = cp.z;
+            this.activeCenterChunkX = cp.x();
+            this.activeCenterChunkZ = cp.z();
 
             String worldName = client.getCurrentServer() != null
                     ? client.getCurrentServer().name
@@ -226,7 +226,7 @@ public final class FarRecordingManager {
 
             // Emit initial dimension header frame
             byte[] dimBytes = currentMeta.dimensionId.getBytes(StandardCharsets.UTF_8);
-            enqueueFrame(RecordingFormat.FRAME_DIMENSION_INFO, 0, cp.x, cp.z, dimBytes);
+            enqueueFrame(RecordingFormat.FRAME_DIMENSION_INFO, 0, cp.x(), cp.z(), dimBytes);
 
             FarRecordingMod.LOGGER.info(
                     "Started recording {} (target={}ch, gameplay={}ch, serverLimit={}ch)",
@@ -302,8 +302,8 @@ public final class FarRecordingManager {
 
         LocalPlayer p = client.player;
         ChunkPos cp = p.chunkPosition();
-        activeCenterChunkX = cp.x;
-        activeCenterChunkZ = cp.z;
+        activeCenterChunkX = cp.x();
+        activeCenterChunkZ = cp.z();
 
         try {
             ByteArrayOutputStream baos = new ByteArrayOutputStream(40);
@@ -316,7 +316,7 @@ public final class FarRecordingManager {
             dos.writeFloat(p.getYHeadRot());
             dos.writeBoolean(p.onGround());
             dos.writeBoolean(p.isCrouching());
-            enqueueFrame(RecordingFormat.FRAME_PLAYER_POSE, (int) offset, cp.x, cp.z, baos.toByteArray());
+            enqueueFrame(RecordingFormat.FRAME_PLAYER_POSE, (int) offset, cp.x(), cp.z(), baos.toByteArray());
         } catch (IOException ignored) {
         }
     }

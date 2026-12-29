@@ -6,6 +6,8 @@ import dev.farrecording.engine.FarRecordingManager;
 import dev.farrecording.engine.ReplayPlaybackController;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -83,7 +85,7 @@ public final class FarRecordingScreen extends Screen {
         int artH = 68;
         int artX = panelX + panelW - artW - 22;
         int artY = panelY - 14;
-        g.blit(RenderPipelines.GUI_TEXTURED, HEADER_ART, artX, artY, 0, 0, artW, artH, 352, 202);
+        g.blit(RenderPipelines.GUI_TEXTURED, HEADER_ART, artX, artY, 0.0f, 0.0f, artW, artH, 352, 202);
 
         // Header divider line
         g.fill(panelX + 1, panelY + headerH, panelX + panelW - 1, panelY + headerH + 1, NeonDrawHelper.BORDER_OUTER);
@@ -98,8 +100,8 @@ public final class FarRecordingScreen extends Screen {
         NeonDrawHelper.drawPlayTriangle(g, iconBoxX + 17, iconBoxY + 17, 7, NeonDrawHelper.TITLE_PURPLE);
 
         // Title & Subtitle
-        g.drawString(this.font, Component.literal("Far Recording"), panelX + 58, panelY + 14, NeonDrawHelper.TITLE_PURPLE, true);
-        g.drawString(this.font, Component.literal("Record your world with 32 chunks, even on low-end devices!"),
+        g.text(this.font, Component.literal("Far Recording"), panelX + 58, panelY + 14, NeonDrawHelper.TITLE_PURPLE, true);
+        g.text(this.font, Component.literal("Record your world with 32 chunks, even on low-end devices!"),
                 panelX + 58, panelY + 30, NeonDrawHelper.TEXT_WHITE, false);
 
         // "Open with: [F]" indicator badge
@@ -110,9 +112,9 @@ public final class FarRecordingScreen extends Screen {
         int keyX = panelX + panelW - keyW - 12;
         int keyY = panelY + 14;
         NeonDrawHelper.drawNeonBox(g, keyX, keyY, keyW, 20, NeonDrawHelper.INPUT_BG, NeonDrawHelper.BORDER_OUTER, 0);
-        g.drawString(this.font, Component.literal("Open with:"), keyX + 6, keyY + 6, NeonDrawHelper.TEXT_WHITE, false);
+        g.text(this.font, Component.literal("Open with:"), keyX + 6, keyY + 6, NeonDrawHelper.TEXT_WHITE, false);
         NeonDrawHelper.drawNeonBox(g, keyX + 58, keyY + 3, 14, 14, 0xFF1F1135, NeonDrawHelper.BORDER_BRIGHT, 0);
-        g.drawCenteredString(this.font, Component.literal(keyLabel), keyX + 65, keyY + 6, NeonDrawHelper.TEXT_WHITE);
+        g.centeredText(this.font, Component.literal(keyLabel), keyX + 65, keyY + 6, NeonDrawHelper.TEXT_WHITE);
 
         // --- Middle Content Split ---
         int contentTop = panelY + headerH + 8;
@@ -126,9 +128,9 @@ public final class FarRecordingScreen extends Screen {
         int r1Y = contentTop;
         NeonDrawHelper.drawNeonBox(g, panelX + 10, r1Y, leftW, rowH, NeonDrawHelper.ROW_BG, NeonDrawHelper.BORDER_SUBTLE, 0);
         NeonDrawHelper.drawGearIcon(g, panelX + 26, r1Y + 15, NeonDrawHelper.TITLE_PURPLE);
-        g.drawString(this.font, Component.literal("Far Recording"), panelX + 42, r1Y + 11, NeonDrawHelper.TEXT_WHITE, false);
+        g.text(this.font, Component.literal("Far Recording"), panelX + 42, r1Y + 11, NeonDrawHelper.TEXT_WHITE, false);
         NeonDrawHelper.drawSolidToggle(g, panelX + 10 + leftW - 50, r1Y + 6, 42, 19, config.enabled);
-        g.drawString(this.font, Component.literal(config.enabled ? "ON" : "OFF"),
+        g.text(this.font, Component.literal(config.enabled ? "ON" : "OFF"),
                 panelX + 10 + leftW - (config.enabled ? 43 : 28), r1Y + 11,
                 config.enabled ? NeonDrawHelper.TEXT_WHITE : NeonDrawHelper.TEXT_MUTED, false);
 
@@ -136,26 +138,26 @@ public final class FarRecordingScreen extends Screen {
         int r2Y = r1Y + rowH + rowGap;
         NeonDrawHelper.drawNeonBox(g, panelX + 10, r2Y, leftW, rowH, NeonDrawHelper.ROW_BG, NeonDrawHelper.BORDER_SUBTLE, 0);
         NeonDrawHelper.drawCubeIcon(g, panelX + 26, r2Y + 15, NeonDrawHelper.TITLE_PURPLE);
-        g.drawString(this.font, Component.literal("Recording Distance"), panelX + 42, r2Y + 6, NeonDrawHelper.TEXT_WHITE, false);
-        g.drawString(this.font, Component.literal("Chunks to capture (max: 32)"), panelX + 42, r2Y + 18, NeonDrawHelper.TEXT_MUTED, false);
+        g.text(this.font, Component.literal("Recording Distance"), panelX + 42, r2Y + 6, NeonDrawHelper.TEXT_WHITE, false);
+        g.text(this.font, Component.literal("Chunks to capture (max: 32)"), panelX + 42, r2Y + 18, NeonDrawHelper.TEXT_MUTED, false);
         drawStepper(g, panelX + 10 + leftW - 76, r2Y + 6, config.recordingDistance);
 
         // Row 3: Gameplay Render Distance
         int r3Y = r2Y + rowH + rowGap;
         NeonDrawHelper.drawNeonBox(g, panelX + 10, r3Y, leftW, rowH, NeonDrawHelper.ROW_BG, NeonDrawHelper.BORDER_SUBTLE, 0);
         NeonDrawHelper.drawLaptopIcon(g, panelX + 26, r3Y + 15, NeonDrawHelper.TITLE_PURPLE);
-        g.drawString(this.font, Component.literal("Gameplay Render Distance"), panelX + 42, r3Y + 6, NeonDrawHelper.TEXT_WHITE, false);
-        g.drawString(this.font, Component.literal("Chunks while recording"), panelX + 42, r3Y + 18, NeonDrawHelper.TEXT_MUTED, false);
+        g.text(this.font, Component.literal("Gameplay Render Distance"), panelX + 42, r3Y + 6, NeonDrawHelper.TEXT_WHITE, false);
+        g.text(this.font, Component.literal("Chunks while recording"), panelX + 42, r3Y + 18, NeonDrawHelper.TEXT_MUTED, false);
         drawStepper(g, panelX + 10 + leftW - 76, r3Y + 6, config.gameplayRenderDistance);
 
         // Row 4: Auto Record
         int r4Y = r3Y + rowH + rowGap;
         NeonDrawHelper.drawNeonBox(g, panelX + 10, r4Y, leftW, rowH, NeonDrawHelper.ROW_BG, NeonDrawHelper.BORDER_SUBTLE, 0);
         NeonDrawHelper.drawGearIcon(g, panelX + 26, r4Y + 15, NeonDrawHelper.ACCENT_PURPLE);
-        g.drawString(this.font, Component.literal("Auto Record"), panelX + 42, r4Y + 6, NeonDrawHelper.TEXT_WHITE, false);
-        g.drawString(this.font, Component.literal("Start recording automatically"), panelX + 42, r4Y + 18, NeonDrawHelper.TEXT_MUTED, false);
+        g.text(this.font, Component.literal("Auto Record"), panelX + 42, r4Y + 6, NeonDrawHelper.TEXT_WHITE, false);
+        g.text(this.font, Component.literal("Start recording automatically"), panelX + 42, r4Y + 18, NeonDrawHelper.TEXT_MUTED, false);
         NeonDrawHelper.drawSolidToggle(g, panelX + 10 + leftW - 50, r4Y + 6, 42, 19, config.autoRecord);
-        g.drawString(this.font, Component.literal(config.autoRecord ? "ON" : "OFF"),
+        g.text(this.font, Component.literal(config.autoRecord ? "ON" : "OFF"),
                 panelX + 10 + leftW - (config.autoRecord ? 43 : 28), r4Y + 11,
                 config.autoRecord ? NeonDrawHelper.TEXT_WHITE : NeonDrawHelper.TEXT_MUTED, false);
 
@@ -163,9 +165,9 @@ public final class FarRecordingScreen extends Screen {
         int aboutH = (rowH * 4) + (rowGap * 3);
         NeonDrawHelper.drawNeonBox(g, rightX, contentTop, rightW, aboutH,
                 NeonDrawHelper.ABOUT_BG, NeonDrawHelper.BORDER_OUTER, NeonDrawHelper.BORDER_OUTER_GLOW);
-        g.drawString(this.font, Component.literal("i  About Far Recording"), rightX + 10, contentTop + 10, NeonDrawHelper.TITLE_PURPLE, false);
-        g.drawString(this.font, Component.literal("Play with low render distance"), rightX + 10, contentTop + 26, NeonDrawHelper.TEXT_WHITE, false);
-        g.drawString(this.font, Component.literal("but record up to 32 chunks!"), rightX + 10, contentTop + 37, NeonDrawHelper.TEXT_WHITE, false);
+        g.text(this.font, Component.literal("i  About Far Recording"), rightX + 10, contentTop + 10, NeonDrawHelper.TITLE_PURPLE, false);
+        g.text(this.font, Component.literal("Play with low render distance"), rightX + 10, contentTop + 26, NeonDrawHelper.TEXT_WHITE, false);
+        g.text(this.font, Component.literal("but record up to 32 chunks!"), rightX + 10, contentTop + 37, NeonDrawHelper.TEXT_WHITE, false);
         g.fill(rightX + 8, contentTop + 50, rightX + rightW - 8, contentTop + 51, NeonDrawHelper.BORDER_SUBTLE);
 
         String[] bullets = {
@@ -177,13 +179,13 @@ public final class FarRecordingScreen extends Screen {
         for (int i = 0; i < bullets.length; i++) {
             int by = contentTop + 58 + i * 12;
             NeonDrawHelper.drawCheckmark(g, rightX + 10, by, NeonDrawHelper.ACCENT_PURPLE);
-            g.drawString(this.font, Component.literal(bullets[i]), rightX + 22, by, NeonDrawHelper.TEXT_WHITE, false);
+            g.text(this.font, Component.literal(bullets[i]), rightX + 22, by, NeonDrawHelper.TEXT_WHITE, false);
         }
 
         g.fill(rightX + 8, contentTop + 110, rightX + rightW - 8, contentTop + 111, NeonDrawHelper.BORDER_SUBTLE);
-        g.drawString(this.font, Component.literal("Only your player perspective"), rightX + 10, contentTop + 116, NeonDrawHelper.TEXT_WHITE, false);
-        g.drawString(this.font, Component.literal("is recorded."), rightX + 10, contentTop + 126, NeonDrawHelper.TEXT_WHITE, false);
-        g.drawString(this.font, Component.literal("♥ Made for performance ♡"), rightX + 10, contentTop + 137, NeonDrawHelper.TITLE_PURPLE, false);
+        g.text(this.font, Component.literal("Only your player perspective"), rightX + 10, contentTop + 116, NeonDrawHelper.TEXT_WHITE, false);
+        g.text(this.font, Component.literal("is recorded."), rightX + 10, contentTop + 126, NeonDrawHelper.TEXT_WHITE, false);
+        g.text(this.font, Component.literal("\u2665 Made for performance \u2661"), rightX + 10, contentTop + 137, NeonDrawHelper.TITLE_PURPLE, false);
 
         // --- Bottom Status Strip ---
         int statusY = contentTop + aboutH + 7;
@@ -197,8 +199,8 @@ public final class FarRecordingScreen extends Screen {
         boolean active = manager.isRecording();
         int dotColor = active ? 0xFFE879F9 : NeonDrawHelper.TEXT_WHITE;
         g.fill(panelX + 20, statusY + 11, panelX + 32, statusY + 23, dotColor);
-        g.drawString(this.font, Component.literal("Recording Status"), panelX + 40, statusY + 7, NeonDrawHelper.TEXT_MUTED, false);
-        g.drawString(this.font, Component.literal(manager.getStatusLabel()), panelX + 40, statusY + 19,
+        g.text(this.font, Component.literal("Recording Status"), panelX + 40, statusY + 7, NeonDrawHelper.TEXT_MUTED, false);
+        g.text(this.font, Component.literal(manager.getStatusLabel()), panelX + 40, statusY + 19,
                 active ? NeonDrawHelper.TITLE_PURPLE : NeonDrawHelper.TEXT_WHITE, false);
 
         // Dividers
@@ -209,14 +211,14 @@ public final class FarRecordingScreen extends Screen {
 
         // Recorded Chunks
         NeonDrawHelper.drawCubeIcon(g, d1 + 12, statusY + 17, NeonDrawHelper.TITLE_PURPLE);
-        g.drawString(this.font, Component.literal("Recorded Chunks"), d1 + 24, statusY + 7, NeonDrawHelper.TEXT_MUTED, false);
+        g.text(this.font, Component.literal("Recorded Chunks"), d1 + 24, statusY + 7, NeonDrawHelper.TEXT_MUTED, false);
         String chunkText = manager.getCapturedChunkRadius() + " / " + manager.getEffectiveRecordingLimit();
-        g.drawString(this.font, Component.literal(chunkText), d1 + 24, statusY + 19, NeonDrawHelper.TEXT_WHITE, false);
+        g.text(this.font, Component.literal(chunkText), d1 + 24, statusY + 19, NeonDrawHelper.TEXT_WHITE, false);
 
         // Storage Used
         NeonDrawHelper.drawCylinderIcon(g, d2 + 12, statusY + 17, NeonDrawHelper.TITLE_PURPLE);
-        g.drawString(this.font, Component.literal("Storage Used"), d2 + 24, statusY + 7, NeonDrawHelper.TEXT_MUTED, false);
-        g.drawString(this.font, Component.literal(String.format("%.1f MB", manager.getStorageUsedMb())),
+        g.text(this.font, Component.literal("Storage Used"), d2 + 24, statusY + 7, NeonDrawHelper.TEXT_MUTED, false);
+        g.text(this.font, Component.literal(String.format("%.1f MB", manager.getStorageUsedMb())),
                 d2 + 24, statusY + 19, NeonDrawHelper.TEXT_WHITE, false);
 
         // Start / Stop Recording CTA
@@ -224,8 +226,8 @@ public final class FarRecordingScreen extends Screen {
         NeonDrawHelper.drawNeonBox(g, btnX, statusY, startBtnW, statusH,
                 active ? 0xFF9333EA : NeonDrawHelper.ACCENT_VIOLET,
                 NeonDrawHelper.BORDER_BRIGHT, NeonDrawHelper.BORDER_OUTER_GLOW);
-        g.drawCenteredString(this.font,
-                Component.literal(active ? "■ Stop Recording" : "▶ Start Recording"),
+        g.centeredText(this.font,
+                Component.literal(active ? "\u25A0 Stop Recording" : "\u25B6 Start Recording"),
                 btnX + startBtnW / 2, statusY + 13, NeonDrawHelper.TEXT_WHITE);
 
         // --- Bottom Buttons Row ---
@@ -236,16 +238,16 @@ public final class FarRecordingScreen extends Screen {
         NeonDrawHelper.drawNeonBox(g, panelX + 10, btmY, halfW, btmH,
                 NeonDrawHelper.ROW_BG, NeonDrawHelper.BORDER_SUBTLE, 0);
         NeonDrawHelper.drawFolderIcon(g, panelX + 10 + halfW / 2 - 42, btmY + 13, NeonDrawHelper.TEXT_WHITE);
-        g.drawCenteredString(this.font, Component.literal("Open Replays"), panelX + 10 + halfW / 2 + 6, btmY + 9, NeonDrawHelper.TEXT_WHITE);
+        g.centeredText(this.font, Component.literal("Open Replays"), panelX + 10 + halfW / 2 + 6, btmY + 9, NeonDrawHelper.TEXT_WHITE);
 
         int delX = panelX + 10 + halfW + 6;
         NeonDrawHelper.drawNeonBox(g, delX, btmY, halfW, btmH,
                 NeonDrawHelper.ROW_BG, NeonDrawHelper.BORDER_SUBTLE, 0);
         NeonDrawHelper.drawTrashIcon(g, delX + halfW / 2 - 44, btmY + 13, NeonDrawHelper.TEXT_WHITE);
-        g.drawCenteredString(this.font, Component.literal("Delete Replay"), delX + halfW / 2 + 6, btmY + 9, NeonDrawHelper.TEXT_WHITE);
+        g.centeredText(this.font, Component.literal("Delete Replay"), delX + halfW / 2 + 6, btmY + 9, NeonDrawHelper.TEXT_WHITE);
 
         // Bottom hint line
-        g.drawCenteredString(this.font,
+        g.centeredText(this.font,
                 Component.literal("Press " + keyLabel + " to open this menu"),
                 this.width / 2, panelY + panelH + 6, NeonDrawHelper.TITLE_PURPLE);
 
@@ -254,7 +256,7 @@ public final class FarRecordingScreen extends Screen {
             int tw = this.font.width(toastMessage) + 16;
             int tx = (this.width - tw) / 2;
             NeonDrawHelper.drawNeonBox(g, tx, panelY - 22, tw, 18, 0xEE1A0B30, NeonDrawHelper.BORDER_BRIGHT, 0);
-            g.drawCenteredString(this.font, Component.literal(toastMessage), this.width / 2, panelY - 17, NeonDrawHelper.TEXT_WHITE);
+            g.centeredText(this.font, Component.literal(toastMessage), this.width / 2, panelY - 17, NeonDrawHelper.TEXT_WHITE);
         }
 
         // Inline delete confirmation dialog
@@ -264,11 +266,11 @@ public final class FarRecordingScreen extends Screen {
             int dx = (this.width - dw) / 2;
             int dy = (this.height - dh) / 2;
             NeonDrawHelper.drawNeonBox(g, dx, dy, dw, dh, NeonDrawHelper.ABOUT_BG, NeonDrawHelper.BORDER_BRIGHT, NeonDrawHelper.BORDER_OUTER_GLOW);
-            g.drawCenteredString(this.font, Component.literal("Delete latest replay?"), dx + dw / 2, dy + 16, NeonDrawHelper.TEXT_WHITE);
+            g.centeredText(this.font, Component.literal("Delete latest replay?"), dx + dw / 2, dy + 16, NeonDrawHelper.TEXT_WHITE);
             NeonDrawHelper.drawNeonBox(g, dx + 20, dy + 42, 82, 22, 0xFF7E22CE, NeonDrawHelper.BORDER_BRIGHT, 0);
-            g.drawCenteredString(this.font, Component.literal("Confirm"), dx + 61, dy + 49, NeonDrawHelper.TEXT_WHITE);
+            g.centeredText(this.font, Component.literal("Confirm"), dx + 61, dy + 49, NeonDrawHelper.TEXT_WHITE);
             NeonDrawHelper.drawNeonBox(g, dx + 118, dy + 42, 82, 22, NeonDrawHelper.INPUT_BG, NeonDrawHelper.BORDER_SUBTLE, 0);
-            g.drawCenteredString(this.font, Component.literal("Cancel"), dx + 159, dy + 49, NeonDrawHelper.TEXT_MUTED);
+            g.centeredText(this.font, Component.literal("Cancel"), dx + 159, dy + 49, NeonDrawHelper.TEXT_MUTED);
         }
     }
 
@@ -277,15 +279,17 @@ public final class FarRecordingScreen extends Screen {
         NeonDrawHelper.drawArrowLeft(g, x + 9, y + 9, NeonDrawHelper.TEXT_WHITE);
 
         NeonDrawHelper.drawNeonBox(g, x + 21, y, 28, 19, NeonDrawHelper.INPUT_BG, NeonDrawHelper.BORDER_OUTER, 0);
-        g.drawCenteredString(this.font, Component.literal(String.valueOf(value)), x + 35, y + 6, NeonDrawHelper.TEXT_WHITE);
+        g.centeredText(this.font, Component.literal(String.valueOf(value)), x + 35, y + 6, NeonDrawHelper.TEXT_WHITE);
 
         NeonDrawHelper.drawNeonBox(g, x + 52, y, 18, 19, NeonDrawHelper.INPUT_BG, NeonDrawHelper.BORDER_SUBTLE, 0);
         NeonDrawHelper.drawArrowRight(g, x + 61, y + 9, NeonDrawHelper.TEXT_WHITE);
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        if (event.button() != 0) return super.mouseClicked(event, doubleClick);
+        double mouseX = event.x();
+        double mouseY = event.y();
 
         if (confirmDeleteOpen) {
             int dw = 220, dh = 78;
@@ -380,7 +384,7 @@ public final class FarRecordingScreen extends Screen {
         int halfW = (panelW - 26) / 2;
         if (inRect(mouseX, mouseY, panelX + 10, btmY, halfW, btmH)) {
             if (this.minecraft != null) {
-                this.minecraft.setScreen(new ReplayListScreen(this, config, manager, replayController));
+                this.minecraft.gui.setScreen(new ReplayListScreen(this, config, manager, replayController));
             }
             return true;
         }
@@ -392,12 +396,12 @@ public final class FarRecordingScreen extends Screen {
             return true;
         }
 
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+    public boolean keyPressed(KeyEvent event) {
+        if (event.key() == GLFW.GLFW_KEY_ESCAPE) {
             if (confirmDeleteOpen) {
                 confirmDeleteOpen = false;
                 return true;
@@ -405,11 +409,11 @@ public final class FarRecordingScreen extends Screen {
             this.onClose();
             return true;
         }
-        if (FarRecordingMod.openMenuKey != null && FarRecordingMod.openMenuKey.matches(keyCode, scanCode)) {
+        if (FarRecordingMod.openMenuKey != null && FarRecordingMod.openMenuKey.matches(event)) {
             this.onClose();
             return true;
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(event);
     }
 
     private void showToast(String msg) {

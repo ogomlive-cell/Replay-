@@ -21,6 +21,15 @@ const TABS: { id: WorkspaceTab; label: string }[] = [
 export default function App() {
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('gui');
 
+  const handleDownloadJar = () => {
+    const link = document.createElement('a');
+    link.href = '/assets/farrecording/far-recording-26.2-1.0.0.jar';
+    link.download = 'far-recording-26.2-1.0.0.jar';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   const handleDownloadZip = () => {
     const link = document.createElement('a');
     link.href = '/assets/farrecording/far-recording-26.2-project.zip';
@@ -71,11 +80,11 @@ export default function App() {
 
           <button
             type="button"
-            onClick={handleDownloadZip}
+            onClick={handleDownloadJar}
             className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg bg-[#6d28d9] hover:bg-[#7c3aed] text-xs font-semibold text-white whitespace-nowrap shrink-0 cursor-pointer transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
-            Download Mod ZIP
+            Download Mod JAR
           </button>
         </div>
       </header>
@@ -91,23 +100,23 @@ export default function App() {
               {activeTab === 'guide' && 'Build & PojavLauncher Installation'}
             </h1>
             <p className="text-sm text-[#a893c7]">
-              Minecraft Java 26.2 · Fabric Loader 0.19.3+ · Fabric API 0.161.2+26.2 · Java 25 · PojavLauncher Android
+              Minecraft Java 26.2 · Fabric Loader 0.20.1 · Fabric API 0.161.2+26.2 · Java 25 · PojavLauncher Android
             </p>
           </div>
           <button
             type="button"
-            onClick={handleDownloadZip}
+            onClick={handleDownloadJar}
             className="sm:hidden flex items-center gap-2 px-4 py-2 rounded-lg bg-[#6d28d9] text-xs font-semibold text-white whitespace-nowrap cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
-            Download Mod ZIP
+            Download Mod JAR
           </button>
         </div>
 
         {activeTab === 'gui' && <FarRecordingGuiReplica />}
         {activeTab === 'source' && <SourceExplorer onDownloadZip={handleDownloadZip} />}
         {activeTab === 'architecture' && <ArchitectureView />}
-        {activeTab === 'guide' && <PojavGuideView onDownloadZip={handleDownloadZip} />}
+        {activeTab === 'guide' && <PojavGuideView onDownloadJar={handleDownloadJar} onDownloadZip={handleDownloadZip} />}
       </main>
 
       <footer className="border-t border-[#1d1130] py-5">

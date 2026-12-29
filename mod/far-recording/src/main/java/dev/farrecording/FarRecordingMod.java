@@ -8,7 +8,7 @@ import dev.farrecording.gui.FarRecordingScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -44,7 +44,7 @@ public final class FarRecordingMod implements ClientModInitializer {
         // Register configurable keybind (default: F) in Minecraft Controls
         openMenuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.farrecording.open_menu",
-                InputConstants.Type.KEYBOARD,
+                InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_F,
                 KEY_CATEGORY
         ));
@@ -91,10 +91,10 @@ public final class FarRecordingMod implements ClientModInitializer {
         }
 
         while (openMenuKey.consumeClick()) {
-            if (client.screen instanceof FarRecordingScreen) {
-                client.setScreen(null);
-            } else if (client.screen == null) {
-                client.setScreen(new FarRecordingScreen(config, recordingManager, replayController));
+            if (client.gui.screen() instanceof FarRecordingScreen) {
+                client.gui.setScreen(null);
+            } else if (client.gui.screen() == null) {
+                client.gui.setScreen(new FarRecordingScreen(config, recordingManager, replayController));
             }
         }
 

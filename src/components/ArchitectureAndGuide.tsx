@@ -4,9 +4,9 @@ import { Download, Terminal, Cpu, HardDrive, ShieldCheck } from 'lucide-react';
 const COMPAT_MATRIX = [
   { label: 'Minecraft Java Edition', value: '26.2 (Chaos Cubed)', note: 'Unobfuscated release; no Yarn/Mojang mappings block' },
   { label: 'Java Toolchain', value: 'JDK 25', note: 'Required minimum runtime & compiler target for 26.x' },
-  { label: 'Fabric Loader', value: '0.19.3+', note: 'Latest stable loader for Minecraft 26.2' },
+  { label: 'Fabric Loader', value: '0.20.1+', note: 'Latest stable loader for Minecraft 26.2' },
   { label: 'Fabric API', value: '0.161.2+26.2', note: 'Added via standard Gradle implementation config' },
-  { label: 'Fabric Loom', value: '1.17 (non-remapping)', note: 'Plugin ID: net.fabricmc.fabric-loom' },
+  { label: 'Fabric Loom', value: '1.17.21 (non-remapping)', note: 'Plugin ID: net.fabricmc.fabric-loom' },
   { label: 'Gradle', value: '9.5.1', note: 'Matches Loom 1.17 & JDK 25 requirements' },
   { label: 'GUI Render Pipeline', value: 'GuiGraphicsExtractor', note: 'Screen.extractRenderState + RenderPipelines.GUI_TEXTURED' },
   { label: 'Iris Shaders & Sodium', value: 'Iris 1.11.2 / Sodium 0.9.1', note: 'Optional compatibility during replay reconstruction' },
@@ -138,27 +138,38 @@ Frames (repeating):
 }
 
 interface GuideViewProps {
+  onDownloadJar: () => void;
   onDownloadZip: () => void;
 }
 
-export function PojavGuideView({ onDownloadZip }: GuideViewProps) {
+export function PojavGuideView({ onDownloadJar, onDownloadZip }: GuideViewProps) {
   return (
     <div className="space-y-6">
       <div className="p-5 rounded-xl bg-[#180d29] border border-[#6d28d9]/60 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1 max-w-2xl">
-          <h3 className="text-base font-semibold text-white">Ready to Compile the Minecraft 26.2 JAR</h3>
+          <h3 className="text-base font-semibold text-white">Compiled JAR Ready for PojavLauncher</h3>
           <p className="text-sm text-[#cfc0e6]">
-            Because JDK 25 and Gradle 9.5.1 are not pre-installed in this browser workspace, the complete Gradle project (including an automatic GitHub Actions build workflow and cropped artwork) is packaged for one-click download below.
+            Compiled cleanly with OpenJDK 25, Gradle 9.5.1, Fabric Loom 1.17.21, Fabric Loader 0.20.1, and Fabric API 0.161.2+26.2. Install the JAR directly or grab the complete Gradle source project ZIP.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={onDownloadZip}
-          className="mc-start-btn px-5 py-2.5 rounded-lg text-sm font-semibold text-white flex items-center gap-2 cursor-pointer whitespace-nowrap"
-        >
-          <Download className="w-4 h-4" />
-          Download Project ZIP
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={onDownloadJar}
+            className="mc-start-btn px-5 py-2.5 rounded-lg text-sm font-semibold text-white flex items-center gap-2 cursor-pointer whitespace-nowrap"
+          >
+            <Download className="w-4 h-4" />
+            Download JAR (179 KB)
+          </button>
+          <button
+            type="button"
+            onClick={onDownloadZip}
+            className="px-4 py-2.5 rounded-lg bg-[#1d1130] border border-[#4c3078] hover:bg-[#2a1945] text-sm font-medium text-white flex items-center gap-2 cursor-pointer whitespace-nowrap"
+          >
+            <Download className="w-4 h-4" />
+            Source ZIP (162 KB)
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
